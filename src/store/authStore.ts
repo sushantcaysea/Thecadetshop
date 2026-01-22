@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { AuthState } from '@/types';
-import { authApi } from '@/services/api';
+import { supabaseAuthApi } from '@/services/supabase-api';
 import toast from 'react-hot-toast';
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -10,7 +10,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   login: async (email: string, password: string) => {
     try {
-      const { user, token } = await authApi.login(email, password);
+      const { user, token } = await supabaseAuthApi.login(email, password);
       set({ user, token, isAuthenticated: true });
       toast.success(`Welcome back, ${user.name}!`);
     } catch (error) {
@@ -22,7 +22,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     try {
-      await authApi.logout();
+      await supabaseAuthApi.logout();
       set({ user: null, token: null, isAuthenticated: false });
       toast.success('Logged out successfully');
     } catch (error) {
@@ -33,7 +33,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   checkAuth: () => {
-    const authData = authApi.checkAuth();
+    const authData = supabaseAuthApi.checkAuth();
     if (authData) {
       set({
         user: authData.user,

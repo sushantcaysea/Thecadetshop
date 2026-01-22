@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Shield, Star, Truck, Award, Users, CheckCircle } from 'lucide-react';
 import { useProductStore } from '@/store/productStore';
 import { CATEGORIES } from '@/utils/constants';
-import { formatPrice, getImagePlaceholder } from '@/utils/helpers';
+import { formatPrice } from '@/utils/helpers';
 import { getHeroImage, getCategoryImage } from '@/utils/images';
 import Badge from '@/components/ui/Badge';
 import { ProductGridSkeleton } from '@/components/ui/LoadingSkeleton';

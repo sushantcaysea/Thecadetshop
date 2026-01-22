@@ -10,7 +10,7 @@ import { useOrderStore } from '@/store/orderStore';
 import { useAuthStore } from '@/store/authStore';
 import { PAYMENT_METHODS, SHIPPING_METHODS, TAX_RATE } from '@/utils/constants';
 import { formatPrice } from '@/utils/helpers';
-import { paymentApi } from '@/services/api';
+import { supabasePaymentApi } from '@/services/supabase-api';
 import Button from '@/components/ui/Button';
 import toast from 'react-hot-toast';
 
@@ -152,7 +152,7 @@ const CheckoutPage = () => {
       const order = await createOrder(orderData);
 
       // Simulate payment
-      const paymentResult = await paymentApi.simulatePayment(order.id, paymentDetails);
+      const paymentResult = await supabasePaymentApi.simulatePayment(order.id, paymentDetails);
 
       if (paymentResult.success) {
         // Update order with payment info

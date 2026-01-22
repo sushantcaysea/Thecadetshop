@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { useProductStore } from '@/store/productStore';
+import { AnalyticsService } from '@/services/analytics';
 
 // Components
 import LoginPage from '@/pages/LoginPage';
@@ -30,8 +31,9 @@ import AdminOrders from '@/pages/admin/AdminOrders';
 import AdminInventory from '@/pages/admin/AdminInventory';
 
 function App() {
-  const { checkAuth, isAuthenticated } = useAuthStore();
+  const { checkAuth, isAuthenticated, user } = useAuthStore();
   const { fetchProducts, fetchCategories } = useProductStore();
+  const location = useLocation();
 
   useEffect(() => {
     checkAuth();
@@ -43,6 +45,13 @@ function App() {
       fetchCategories();
     }
   }, [isAuthenticated, fetchProducts, fetchCategories]);
+
+  // Track page views
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      AnalyticsService.trackPageView(user.id, location.pathname);
+    }
+  }, [location.pathname, isAuthenticated, user]);
 
   if (!isAuthenticated) {
     return <LoginPage />;

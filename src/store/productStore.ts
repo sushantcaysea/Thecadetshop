@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { ProductState, FilterOptions } from '@/types';
-import { productsApi } from '@/services/api';
+import { supabaseProductsApi } from '@/services/supabase-api';
+import { CATEGORIES } from '@/utils/constants';
 import toast from 'react-hot-toast';
 
 export const useProductStore = create<ProductState>((set, get) => ({
@@ -12,14 +13,8 @@ export const useProductStore = create<ProductState>((set, get) => ({
   fetchProducts: async () => {
     set({ loading: true, error: null });
     try {
-      const products = await productsApi.getProducts();
-      
-      // Also get custom products from localStorage
-      const stored = localStorage.getItem('custom_products');
-      const customProducts = stored ? JSON.parse(stored) : [];
-      
-      const allProducts = [...products, ...customProducts];
-      set({ products: allProducts, loading: false });
+      const products = await supabaseProductsApi.getProducts();
+      set({ products, loading: false });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to load products';
       set({ error: message, loading: false });
@@ -29,8 +24,7 @@ export const useProductStore = create<ProductState>((set, get) => ({
 
   fetchCategories: async () => {
     try {
-      const categories = await productsApi.getCategories();
-      set({ categories });
+      set({ categories: CATEGORIES });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to load categories';
       toast.error(message);

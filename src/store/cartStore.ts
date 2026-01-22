@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { CartState, CartItem } from '@/types';
 import { calculateCartTotal, calculateCartItemCount } from '@/utils/helpers';
 import { useProductStore } from './productStore';
+import { useAuthStore } from './authStore';
+import { AnalyticsService } from '@/services/analytics';
 import toast from 'react-hot-toast';
 
 const CART_STORAGE_KEY = 'cadet_supply_cart';
@@ -65,6 +67,12 @@ export const useCartStore = create<CartState>((set, get) => ({
     set({ cart: updatedCart });
     saveCartToStorage(updatedCart);
     toast.success('Item added to cart');
+
+    // Track analytics
+    const { user } = useAuthStore.getState();
+    if (user) {
+      AnalyticsService.trackAction(user.id, 'add_to_cart', window.location.pathname, productId);
+    }
   },
 
   updateItem: (productId: string, quantity: number, size?: string, color?: string) => {

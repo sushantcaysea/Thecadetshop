@@ -14,6 +14,24 @@ npm run dev
 
 The application will be available at `http://localhost:5173`
 
+## 🗄️ Database Setup (NEW!)
+
+This application now uses **Supabase** for cloud database and user analytics! 
+
+### Quick Database Setup:
+1. **Run SQL Setup**: Copy contents of `src/lib/database-setup.sql` and run in your Supabase SQL Editor
+2. **Migrate Data**: Login as admin and use the "Run Migration" button in the dashboard
+3. **View Analytics**: See comprehensive user analytics in the admin dashboard
+
+📖 **Detailed Instructions**: See `DATABASE_SETUP.md` for complete setup guide.
+
+### 🔍 New Analytics Features:
+- **User Location Tracking**: See where customers login from
+- **Shopping Behavior**: Track page views, product views, cart actions
+- **Device Analytics**: Monitor device types, browsers, session duration
+- **Real-time Stats**: Live active user count and session monitoring
+- **Geographic Insights**: Revenue and user distribution by location
+
 ## 🔐 Demo Credentials
 
 The application requires login to access all features. Use these demo accounts:
@@ -26,7 +44,7 @@ The application requires login to access all features. Use these demo accounts:
 ### Admin Account
 - **Email:** `admin@thecadetshop.com`
 - **Password:** `Admin1234`
-- **Access:** Admin dashboard, product management, order management, inventory
+- **Access:** Admin dashboard, product management, order management, inventory, **user analytics**
 
 ## 🏗️ Architecture Overview
 
@@ -38,6 +56,8 @@ The application requires login to access all features. Use these demo accounts:
 - **State Management:** Zustand for lightweight, scalable state
 - **Forms:** React Hook Form with Zod validation
 - **Icons:** Lucide React for consistent iconography
+- **Database:** Supabase (PostgreSQL) with real-time features
+- **Analytics:** Custom user behavior tracking system
 - **Testing:** Vitest + React Testing Library
 - **Code Quality:** ESLint + Prettier
 

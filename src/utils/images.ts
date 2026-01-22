@@ -1,7 +1,7 @@
 // Image management system for Cadet Supply Depot
 // Using high-quality Unsplash images with military/tactical themes
 
-export const getProductImage = (category: string, productName: string, index: number = 0): string => {
+export const getProductImage = (category: string, _productName: string, index: number = 0): string => {
   // Use local images for cadet uniforms, Unsplash for others
   if (category === 'cadet-uniforms') {
     const localImages = [
@@ -108,7 +108,7 @@ export const getProductGallery = (category: string, productName: string): string
 };
 
 // Fallback image for when external images fail to load
-export const getFallbackImage = (width: number = 400, height: number = 400): string => {
+export const getFallbackImage = (_width: number = 400, _height: number = 400): string => {
   return `/images/placeholder.svg`;
 };
 

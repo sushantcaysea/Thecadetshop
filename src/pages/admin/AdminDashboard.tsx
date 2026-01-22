@@ -6,6 +6,7 @@ import { useOrderStore } from '@/store/orderStore';
 import { formatPrice, formatDate } from '@/utils/helpers';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import AnalyticsDashboard from '@/components/admin/AnalyticsDashboard';
 
 const AdminDashboard = () => {
   const { products } = useProductStore();
@@ -214,6 +215,12 @@ const AdminDashboard = () => {
             Customer Reports
           </Button>
         </div>
+      </div>
+
+      {/* User Analytics Dashboard */}
+      <div className="mt-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">User Analytics & Insights</h2>
+        <AnalyticsDashboard />
       </div>
     </div>
   );
