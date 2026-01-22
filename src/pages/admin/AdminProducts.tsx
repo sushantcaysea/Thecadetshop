@@ -244,7 +244,7 @@ const ProductModal = ({ isOpen, onClose, product, onSave, loading }: ProductModa
       rating: 4.5,
       reviewCount: 0,
       images: [formData.imageUrl],
-      fitNotes: null,
+      fitNotes: undefined,
       featured: false,
       isNew: false,
       isBestSeller: false,
